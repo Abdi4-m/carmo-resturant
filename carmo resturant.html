@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Royal Restaurant & Hotel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @keyframes slideIn { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-text { animation: slideIn 1s ease-out; }
+        .card:hover { transform: scale(1.05); transition: 0.3s; }
+    </style>
+</head>
+<body class="bg-gray-100">
+
+    <header class="h-96 flex items-center justify-center text-white text-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1552566626-52f8b828add9');">
+        <div class="bg-black bg-opacity-50 p-10 rounded-xl">
+            <h1 class="text-6xl font-bold animate-text">carmo Restaurant</h1>
+            <p class="text-xl animate-text">Experience the taste of perfection</p>
+        </div>
+    </header>
+
+    <section class="container mx-auto py-12 px-4">
+        <h2 class="text-4xl font-bold text-center mb-10">Our Best Dishes</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <script>
+                const menu = [
+                    { name: "Pizza", price: 5, img: "https://images.unsplash.com/photo-1513104890138-7c749659a591" },
+                    { name: "Grilled Fish", price: 2, img: "https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2" },
+                    { name: "Burger", price: 1, img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd" },
+                    { name: "Pasta", price: 1, img: "https://images.unsplash.com/photo-1473093226795-af9932fe5856" },
+                    { name: "Fresh Juice", price: 1, img: "https://images.unsplash.com/photo-1600271886742-f049cd451bba" },
+                    { name: "Steak", price: 3, img: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092" }
+                ];
+                menu.forEach(item => {
+                    document.write(`<div class="card bg-white p-4 rounded-xl shadow-lg">
+                        <img src="${item.img}" class="w-full h-48 object-cover rounded-lg">
+                        <h3 class="text-xl font-bold mt-4">${item.name}</h3>
+                        <p class="text-blue-600 font-bold">$${item.price}</p>
+                    </div>`);
+                });
+            </script>
+        </div>
+    </section>
+
+    <section class="container mx-auto py-12 px-4">
+        <h2 class="text-4xl font-bold text-center mb-10">Luxury Rooms</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="card bg-white p-4 rounded-xl shadow-lg"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39" class="w-full h-64 object-cover rounded-lg"><h3 class="text-2xl font-bold mt-4">Deluxe Suite</h3><p class="text-blue-600 font-bold">$15 / night</p></div>
+            <div class="card bg-white p-4 rounded-xl shadow-lg"><img src="https://images.unsplash.com/photo-1590490360182-c33d57733427" class="w-full h-64 object-cover rounded-lg"><h3 class="text-2xl font-bold mt-4">Family Room</h3><p class="text-blue-600 font-bold">$20 / night</p></div>
+        </div>
+    </section>
+
+    <section class="max-w-lg mx-auto bg-white p-8 rounded-2xl shadow-2xl mb-12">
+        <h2 class="text-2xl font-bold mb-6 text-center">Make Your Reservation</h2>
+        <input type="text" id="name" placeholder="Full Name" class="w-full p-3 mb-4 border rounded">
+        <input type="tel" id="phone" placeholder="Phone Number" class="w-full p-3 mb-4 border rounded">
+        <input type="text" id="city" placeholder="City" class="w-full p-3 mb-4 border rounded">
+        <input type="text" id="neighborhood" placeholder="Neighborhood" class="w-full p-3 mb-4 border rounded">
+        
+        <label class="block mb-2 font-bold">Select Food or Room:</label>
+        <select id="bookingSelect" class="w-full p-3 mb-6 border rounded">
+            <optgroup label="Food Menu">
+                <option value="Pizza|$5">Pizza - $5</option>
+                <option value="Grilled Fish|$2">Grilled Fish - $2</option>
+                <option value="Burger|$1">Burger - $1</option>
+            </optgroup>
+            <optgroup label="Hotel Rooms">
+                <option value="Deluxe Suite|$15">Deluxe Suite - $15</option>
+                <option value="Family Room|$20">Family Room - $20</option>
+            </optgroup>
+        </select>
+        <button onclick="generateReceipt()" class="w-full bg-blue-600 text-white py-3 rounded-full hover:bg-blue-800 transition">Print Receipt</button>
+    </section>
+
+    <div id="receipt" class="hidden text-center p-6 border-2 border-dashed max-w-lg mx-auto mb-10 bg-white"></div>
+
+    <script>
+        function generateReceipt() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const city = document.getElementById('city').value;
+            const neighborhood = document.getElementById('neighborhood').value;
+            const bookingData = document.getElementById('bookingSelect').value.split('|');
+            const receipt = document.getElementById('receipt');
+            
+            if(!name || !phone || !city || !neighborhood) { alert("Please fill in all details!"); return; }
+            
+            receipt.classList.remove('hidden');
+            receipt.innerHTML = `
+                <h2 class="text-2xl font-bold">Royal Reservation Receipt</h2>
+                <p><strong>Customer:</strong> ${name}</p>
+                <p><strong>Phone:</strong> ${phone}</p>
+                <p><strong>Location:</strong> ${neighborhood}, ${city}</p>
+                <p><strong>Selection:</strong> ${bookingData[0]}</p>
+                <p class="text-3xl font-bold mt-4">Total Price: ${bookingData[1]}</p>
+                <button onclick="window.print()" class="mt-4 bg-green-500 text-white py-2 px-6 rounded">Print</button>
+            `;
+        }
+    </script>
+</body>
+</html>
